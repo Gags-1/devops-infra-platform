@@ -1,0 +1,25 @@
+image: hashicorp/terraform:latest
+
+stages:
+  - validate
+  - plan
+  - deploy
+
+before_script:
+  - cd terraform
+
+validate:
+  stage: validate
+  script:
+    - terraform init
+    - terraform validate
+
+plan:
+  stage: plan
+  script:
+    - terraform plan -out=tfplan
+
+deploy:
+  stage: deploy
+  script:
+    - terraform apply -auto-approve tfplan
